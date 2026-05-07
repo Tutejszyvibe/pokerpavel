@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Founder Strategy League — Poker, Game Theory & Executive Education</title>
+  <meta name="description" content="Founder Strategy League — образовательная и медийная лига для предпринимателей, фаундеров и IT. Покер, теория игр, стратегическое мышление, командный зачёт, оффлайн-финал во Вроцлаве. No gambling. Strategic education." />
+
+  <style>
+    :root {
+      --bg: #050505;
+      --bg2: #0c0c0c;
+      --card: rgba(255,255,255,0.055);
+      --card2: rgba(255,255,255,0.085);
+      --text: #f6f1e8;
+      --muted: #b7ad9f;
+      --gold: #d8aa52;
+      --gold2: #f1d28a;
+      --red: #7b1e1e;
+      --line: rgba(255,255,255,0.12);
+      --line2: rgba(216,170,82,0.35);
+      --max: 1180px;
+      --radius: 28px;
+      --shadow: 0 32px 100px rgba(0,0,0,0.55);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% -5%, rgba(216,170,82,0.18), transparent 32%),
+        radial-gradient(circle at 88% 8%, rgba(123,30,30,0.28), transparent 30%),
+        radial-gradient(circle at 50% 52%, rgba(216,170,82,0.08), transparent 38%),
+        var(--bg);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(100% - 32px, var(--max)); margin: 0 auto; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid var(--line);
+      background: rgba(5,5,5,0.76);
+      backdrop-filter: blur(20px);
+    }
+
+    .nav {
+      height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      font-weight: 900;
+      letter-spacing: -0.05em;
+      font-size: 20px;
+      white-space: nowrap;
+    }
+
+    .brand span { color: var(--gold); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .btn {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 22px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      font-weight: 800;
+      transition: 0.22s ease;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      color: #11100b;
+      border: none;
+      box-shadow: 0 20px 60px rgba(216,170,82,0.23);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 28px 80px rgba(216,170,82,0.34);
+    }
+
+    .btn-ghost {
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+    }
+
+    .hero {
+      min-height: 92vh;
+      display: grid;
+      align-items: center;
+      padding: 92px 0 70px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 54px;
+      align-items: center;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.055);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--gold);
+      box-shadow: 0 0 0 7px rgba(216,170,82,0.14);
+    }
+
+    h1 {
+      font-size: clamp(46px, 7.3vw, 92px);
+      line-height: 0.94;
+      letter-spacing: -0.078em;
+      margin-bottom: 28px;
+    }
+
+    .gold { color: var(--gold); }
+
+    .hero-copy {
+      font-size: 20px;
+      color: var(--muted);
+      max-width: 730px;
+      margin-bottom: 34px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 30px;
+    }
+
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .pill {
+      padding: 9px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.035);
+    }
+
+    .hero-visual {
+      min-height: 610px;
+      border-radius: 38px;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(145deg, rgba(255,255,255,0.09), rgba(255,255,255,0.025)),
+        radial-gradient(circle at 50% 22%, rgba(216,170,82,0.24), transparent 34%),
+        radial-gradient(circle at 82% 75%, rgba(123,30,30,0.3), transparent 30%),
+        var(--bg2);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-visual:before {
+      content: "";
+      position: absolute;
+      inset: 28px;
+      border-radius: 30px;
+      border: 1px solid rgba(216,170,82,0.18);
+    }
+
+    .poker-chip {
+      position: absolute;
+      right: 50px;
+      top: 62px;
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      border: 18px dashed rgba(216,170,82,0.72);
+      background: rgba(0,0,0,0.22);
+      box-shadow: inset 0 0 0 24px rgba(255,255,255,0.045), 0 28px 80px rgba(0,0,0,0.45);
+    }
+
+    .visual-title {
+      position: absolute;
+      left: 46px;
+      top: 54px;
+      max-width: 280px;
+    }
+
+    .visual-title small {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-weight: 900;
+      font-size: 12px;
+    }
+
+    .visual-title h3 {
+      margin-top: 8px;
+      font-size: 32px;
+      line-height: 1.02;
+      letter-spacing: -0.05em;
+    }
+
+    .league-card {
+      position: absolute;
+      left: 42px;
+      right: 42px;
+      bottom: 42px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .mini {
+      padding: 20px;
+      border-radius: 22px;
+      background: rgba(5,5,5,0.68);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(16px);
+    }
+
+    .mini strong { display: block; font-size: 17px; margin-bottom: 4px; }
+    .mini span { color: var(--muted); font-size: 14px; }
+
+    section {
+      padding: 88px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-head { max-width: 820px; margin-bottom: 38px; }
+
+    .eyebrow {
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 13px;
+    }
+
+    h2 {
+      font-size: clamp(34px, 5.4vw, 64px);
+      line-height: 1.02;
+      letter-spacing: -0.062em;
+      margin-bottom: 18px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 18px;
+      max-width: 760px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+    .card {
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, var(--card2), var(--card));
+      padding: 28px;
+      min-height: 100%;
+    }
+
+    .card.featured {
+      border-color: var(--line2);
+      background:
+        radial-gradient(circle at 80% 15%, rgba(216,170,82,0.16), transparent 28%),
+        linear-gradient(180deg, rgba(216,170,82,0.11), rgba(255,255,255,0.04));
+    }
+
+    .card h3 {
+      font-size: 24px;
+      letter-spacing: -0.035em;
+      margin-bottom: 12px;
+    }
+
+    .card p, .card li { color: var(--muted); }
+
+    ul {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    li::before {
+      content: "✓";
+      color: var(--gold);
+      margin-right: 9px;
+      font-weight: 900;
+    }
+
+    .banner {
+      padding: 38px;
+      border-radius: 34px;
+      border: 1px solid var(--line2);
+      background:
+        linear-gradient(135deg, rgba(216,170,82,0.13), rgba(123,30,30,0.14)),
+        rgba(255,255,255,0.04);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 22px;
+      align-items: center;
+      box-shadow: var(--shadow);
+    }
+
+    .banner h2 { font-size: clamp(30px, 4.5vw, 52px); margin-bottom: 8px; }
+    .banner p { color: var(--muted); font-size: 18px; }
+
+    .timeline { display: grid; gap: 16px; }
+
+    .phase {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 28px;
+      align-items: start;
+      padding: 28px;
+      border-radius: var(--radius);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--line);
+    }
+
+    .phase strong { color: var(--gold); font-size: 18px; }
+    .phase h3 { font-size: 27px; letter-spacing: -0.04em; margin-bottom: 6px; }
+    .phase p { color: var(--muted); }
+
+    .scoreboard { display: grid; gap: 12px; }
+
+    .score-row {
+      display: grid;
+      grid-template-columns: 1fr 120px 120px;
+      gap: 12px;
+      align-items: center;
+      padding: 16px 18px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255,255,255,0.04);
+      color: var(--muted);
+    }
+
+    .score-row:first-child {
+      color: var(--text);
+      background: rgba(216,170,82,0.1);
+      border-color: var(--line2);
+      font-weight: 800;
+    }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 18px;
+    }
+
+    .media-big {
+      min-height: 430px;
+      border-radius: 34px;
+      padding: 34px;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.035)),
+        radial-gradient(circle at 70% 20%, rgba(216,170,82,0.20), transparent 30%),
+        var(--bg2);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      box-shadow: var(--shadow);
+    }
+
+    .media-big h3 {
+      font-size: clamp(32px, 4vw, 54px);
+      letter-spacing: -0.06em;
+      line-height: 1;
+      margin-bottom: 14px;
+    }
+
+    .media-big p { color: var(--muted); max-width: 640px; }
+    .stack { display: grid; gap: 18px; }
+
+    .price {
+      font-size: 48px;
+      font-weight: 950;
+      letter-spacing: -0.07em;
+      margin: 15px 0;
+    }
+
+    .price small {
+      font-size: 16px;
+      color: var(--muted);
+      font-weight: 600;
+      letter-spacing: 0;
+    }
+
+    .impact {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .impact-number {
+      font-size: clamp(70px, 12vw, 150px);
+      font-weight: 950;
+      color: var(--gold);
+      letter-spacing: -0.09em;
+      line-height: 0.9;
+    }
+
+    .form-section {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    form {
+      padding: 30px;
+      border-radius: 32px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.055);
+      display: grid;
+      gap: 14px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      min-height: 54px;
+      padding: 15px 17px;
+      border-radius: 17px;
+      border: 1px solid var(--line);
+      background: rgba(0,0,0,0.23);
+      color: var(--text);
+      outline: none;
+      font-size: 16px;
+    }
+
+    textarea { min-height: 120px; resize: vertical; }
+    input::placeholder, textarea::placeholder { color: rgba(246,241,232,0.42); }
+    .small { color: var(--muted); font-size: 13px; }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 42px 0;
+      color: var(--muted);
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid, .grid-2, .grid-3, .grid-4, .media-grid, .impact, .form-section {
+        grid-template-columns: 1fr;
+      }
+      .nav-links { display: none; }
+      .hero-visual { min-height: 480px; }
+      .banner { grid-template-columns: 1fr; }
+      .phase { grid-template-columns: 1fr; }
+      .score-row { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .nav .btn { display: none; }
+      .hero { padding-top: 64px; }
+      .hero-visual { min-height: 430px; }
+      .poker-chip { width: 130px; height: 130px; border-width: 13px; right: 28px; top: 48px; }
+      .visual-title { left: 28px; top: 38px; }
+      .league-card { left: 22px; right: 22px; bottom: 22px; }
+      section { padding: 68px 0; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">Founder <span>Strategy</span> League</a>
+      <nav class="nav-links">
+        <a href="#idea">Идея</a>
+        <a href="#format">Формат</a>
+        <a href="#media">Медиа</a>
+        <a href="#business">Для бизнеса</a>
+        <a href="#apply">Заявка</a>
+      </nav>
+      <a href="#apply" class="btn btn-primary">Подать заявку</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="kicker"><span class="dot"></span> Season 01 · Poland · Online + Wrocław Final</div>
+          <h1>Покер как язык <span class="gold">стратегического мышления</span>.</h1>
+          <p class="hero-copy">
+            Founder Strategy League — образовательная и медийная лига для предпринимателей, фаундеров, IT и бизнес-сообщества.
+            Без гэмблинга. Без казино. Только стратегия, игра, мышление, комьюнити и премиальный финал во Вроцлаве.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#apply" class="btn btn-primary">Войти в первый сезон</a>
+            <a href="#partners" class="btn btn-ghost">Стать партнёром</a>
+          </div>
+
+          <div class="trust-row">
+            <span class="pill">Executive education</span>
+            <span class="pill">Game theory</span>
+            <span class="pill">Media league</span>
+            <span class="pill">Professional dealers</span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="poker-chip"></div>
+          <div class="visual-title">
+            <small>Not gambling</small>
+            <h3>Strategic competition for people who make decisions.</h3>
+          </div>
+          <div class="league-card">
+            <div class="mini">
+              <strong>6 weeks online season</strong>
+              <span>обучение, рейтинговые игры, командный и личный зачёт</span>
+            </div>
+            <div class="mini">
+              <strong>2 offline events</strong>
+              <span>встречи в больших городах + финал во Вроцлаве</span>
+            </div>
+            <div class="mini">
+              <strong>YouTube media story</strong>
+              <span>интервью, founder stories, highlights, mini-documentary</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="idea">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Core idea</div>
+          <h2>Мы меняем восприятие покера.</h2>
+          <p>
+            Покер здесь — не азартная игра, а практическая модель неопределённости, риска, поведения людей,
+            эмоций и стратегического взаимодействия.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <h3>Интеллект</h3>
+            <p>Покер становится инструментом развития вероятностного и стратегического мышления.</p>
+          </div>
+          <div class="card featured">
+            <h3>Решения</h3>
+            <p>Участники тренируются принимать решения под давлением, при неполной информации и конкуренции.</p>
+          </div>
+          <div class="card">
+            <h3>Комьюнити</h3>
+            <p>Игра создаёт живое взаимодействие между фаундерами, предпринимателями и IT-средой.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="banner">
+          <div>
+            <h2>No gambling. No casino.</h2>
+            <p>
+              Founder Strategy League — это educational strategic competition: обучение, командная игра,
+              теория игр, эмоциональный интеллект и premium networking.
+            </p>
+          </div>
+          <a href="#business" class="btn btn-primary">Для компаний</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="format">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Season format</div>
+          <h2>6 недель лиги: обучение, игры, медиа и два живых события.</h2>
+          <p>
+            Сезон построен так, чтобы участники не просто играли, а проживали историю: учились, соревновались,
+            знакомились, попадали в медиа и приезжали на финал.
+          </p>
+        </div>
+
+        <div class="timeline">
+          <div class="phase">
+            <strong>Weeks 1–3</strong>
+            <div>
+              <h3>Online league + education</h3>
+              <p>Вводные воркшопы по покеру, теории игр, эмоциям, вероятностному мышлению. Онлайн-игры, рейтинг, командный зачёт.</p>
+            </div>
+          </div>
+
+          <div class="phase">
+            <strong>Mid-season</strong>
+            <div>
+              <h3>Offline meetup</h3>
+              <p>Живая встреча в одном из больших городов Польши: networking, короткие выступления, мини-турнир, съёмка, ужин.</p>
+            </div>
+          </div>
+
+          <div class="phase">
+            <strong>Weeks 4–6</strong>
+            <div>
+              <h3>Playoffs & media story</h3>
+              <p>Лига усиливается: команды борются за места, появляются rivalries, интервью, highlights и подготовка к финалу.</p>
+            </div>
+          </div>
+
+          <div class="phase">
+            <strong>Grand Final</strong>
+            <div>
+              <h3>Wrocław Founder Final</h3>
+              <p>Двухдневный premium experience: профессиональные дилеры, спикеры, турнир, city walk, интервью, награждение и afterparty.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Education</div>
+          <h2>Чему учатся участники?</h2>
+          <p>
+            Обучение построено вокруг мышления предпринимателя: неопределённость, риск, стратегия, эмоции,
+            конкуренция и адаптация.
+          </p>
+        </div>
+
+        <div class="grid-4">
+          <div class="card"><h3>Game theory</h3><p>Стратегическое взаимодействие, баланс, эксплойт, выбор действий.</p></div>
+          <div class="card"><h3>Poker basics</h3><p>Правила, позиции, шансы банка, эквити, логика ставок.</p></div>
+          <div class="card"><h3>Emotions</h3><p>Давление, тильт, дисциплина, устойчивость, самоконтроль.</p></div>
+          <div class="card"><h3>Business thinking</h3><p>Риск, переговоры, адаптация, решения с неполной информацией.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container grid-2">
+        <div>
+          <div class="section-head">
+            <div class="eyebrow">League system</div>
+            <h2>Личный и командный зачёт.</h2>
+            <p>
+              Участники соревнуются индивидуально и командами: по городам, компаниям, стартапам или сообществам.
+              Это создаёт драматургию, командный дух и медийную историю.
+            </p>
+          </div>
+        </div>
+
+        <div class="scoreboard">
+          <div class="score-row"><span>Team</span><span>Points</span><span>Rank</span></div>
+          <div class="score-row"><span>Team Wrocław</span><span>1280</span><span>#1</span></div>
+          <div class="score-row"><span>Team Warsaw</span><span>1160</span><span>#2</span></div>
+          <div class="score-row"><span>Startup Team</span><span>980</span><span>#3</span></div>
+          <div class="score-row"><span>VC Team</span><span>910</span><span>#4</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="media">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Media league</div>
+          <h2>Мы снимаем не турнир. Мы снимаем сезон.</h2>
+          <p>
+            Проект строится как founder media league: история людей, команд, решений, эмоций и роста.
+          </p>
+        </div>
+
+        <div class="media-grid">
+          <div class="media-big">
+            <h3>“56 founders enter the league.”</h3>
+            <p>
+              YouTube episodes, Reels, интервью, backstage, team rivalries, финальный mini-documentary
+              и качественная картинка с оффлайн-финала.
+            </p>
+          </div>
+          <div class="stack">
+            <div class="card"><h3>Short-form</h3><p>Reels, TikTok, Shorts, highlights, emotional moments.</p></div>
+            <div class="card"><h3>Long-form</h3><p>YouTube episodes, founder interviews, documentary recap.</p></div>
+            <div class="card"><h3>Partner media</h3><p>Интеграции партнёров, логотипы, интервью, спикерские слоты.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="final">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Wrocław final</div>
+          <h2>Двухдневный премиальный финал во Вроцлаве.</h2>
+          <p>
+            Финал — это образовательный и культурный experience: профессиональные дилеры, спикеры, город,
+            networking, съёмка и финальный турнир.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card featured">
+            <h3>Day 1 · Founder Experience</h3>
+            <ul>
+              <li>Welcome meetup</li>
+              <li>Спикеры и короткие talks</li>
+              <li>Urban walk / Wrocław experience</li>
+              <li>Founder dinner</li>
+              <li>Интервью и backstage</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Day 2 · Grand Final</h3>
+            <ul>
+              <li>Финальный турнир</li>
+              <li>Профессиональные дилеры</li>
+              <li>Командные и личные награды</li>
+              <li>Медиа-съёмка</li>
+              <li>Afterparty / closing ceremony</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="speakers">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Speakers</div>
+          <h2>Спикеры из бизнеса, покера, психологии и performance-среды.</h2>
+          <p>
+            Лекции короткие и практичные: не академия ради академии, а идеи, которые сразу считываются через игру.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card"><h3>Founders & VCs</h3><p>Стратегия, fundraising, риск, переговоры, founder mindset.</p></div>
+          <div class="card"><h3>Poker professionals</h3><p>Игровое мышление, диапазоны, EV, давление, дисциплина.</p></div>
+          <div class="card"><h3>Psychology & sport</h3><p>Эмоции, фокус, стресс, контроль, принятие решений в динамике.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="business">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">For companies</div>
+          <h2>Компания может оформить это как обучение, стратегический ивент или team-building.</h2>
+          <p>
+            Founder Strategy League подходит для стартап-команд, IT-компаний, инкубаторов, акселераторов,
+            VC-среды и бизнес-клубов.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <h3>Individual Founder</h3>
+            <div class="price">€500+ <small>/ person</small></div>
+            <ul>
+              <li>Участие в лиге</li>
+              <li>Обучение и воркшопы</li>
+              <li>Комьюнити</li>
+              <li>Доступ к финалу</li>
+            </ul>
+          </div>
+
+          <div class="card featured">
+            <h3>Company Team</h3>
+            <div class="price">€5k+ <small>/ team</small></div>
+            <ul>
+              <li>Команда компании</li>
+              <li>Team ranking</li>
+              <li>Брендинг</li>
+              <li>Медиа-интеграция</li>
+              <li>Финал во Вроцлаве</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Strategic Partner</h3>
+            <div class="price">€15k+ <small>/ partner</small></div>
+            <ul>
+              <li>Co-host статус</li>
+              <li>Логотип и visibility</li>
+              <li>Спикерский слот</li>
+              <li>Founder audience</li>
+              <li>YouTube / media integration</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="impact">
+      <div class="container impact">
+        <div>
+          <div class="impact-number">5–10%</div>
+          <p class="small">season profit allocation</p>
+        </div>
+        <div>
+          <div class="eyebrow">Social impact</div>
+          <h2>Strategic Scholarship Fund</h2>
+          <p style="color: var(--muted); font-size: 18px;">
+            Часть прибыли сезона направляется на образовательные инициативы: поддержку молодых талантов,
+            стипендии и программы развития стратегического мышления через игру.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="partners">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Partnership</div>
+          <h2>Для инкубаторов, фондов и founder-сообществ.</h2>
+          <p>
+            Вы можете войти в проект как co-host, strategic partner или community partner:
+            привести свою founder-сеть, получить медиа-видимость и создать новый формат engagement.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card"><h3>Co-host</h3><p>Совместный сезон под брендом инкубатора, фонда или бизнес-клуба.</p></div>
+          <div class="card"><h3>Community partner</h3><p>Доступ для вашей аудитории, партнёрские условия и отдельная команда.</p></div>
+          <div class="card"><h3>Media partner</h3><p>Съёмка, интервью, контент, интеграции и visible role в сезоне.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="apply">
+      <div class="container form-section">
+        <div class="card featured">
+          <div class="eyebrow">Season 01</div>
+          <h2>Подать заявку на первый сезон.</h2>
+          <p>
+            Первый сезон будет камерным. Мы собираем предпринимателей, фаундеров, IT-специалистов,
+            инвесторов и людей, которым интересны игра, стратегия, мышление и сильное окружение.
+          </p>
+          <br />
+          <p class="small">
+            Замените ссылки Telegram / Instagram и подключите форму через Formspree, Tally, Google Forms или Make.
+          </p>
+        </div>
+
+        <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+          <input type="text" name="name" placeholder="Имя" required />
+          <input type="email" name="email" placeholder="Email" required />
+          <input type="text" name="telegram" placeholder="Telegram / WhatsApp" />
+          <select name="type" required>
+            <option value="">Кто вы?</option>
+            <option>Founder / Entrepreneur</option>
+            <option>IT / Product / Startup</option>
+            <option>Company / HR / Team Lead</option>
+            <option>Incubator / VC / Partner</option>
+            <option>Poker beginner</option>
+            <option>Other</option>
+          </select>
+          <textarea name="message" placeholder="Почему вам интересна лига?"></textarea>
+          <button class="btn btn-primary" type="submit">Отправить заявку</button>
+          <p class="small">Нажимая кнопку, вы отправляете заявку на участие или партнёрство.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div>© 2026 Founder Strategy League · Wrocław / Poland</div>
+      <div>
+        <a href="https://t.me/yourtelegram" target="_blank">Telegram</a> ·
+        <a href="https://instagram.com/yourinstagram" target="_blank">Instagram</a> ·
+        <a href="https://youtube.com/@youryoutube" target="_blank">YouTube</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
